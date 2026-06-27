@@ -1,0 +1,50 @@
+[project]
+name = "ses-knowledge-assistant"
+version = "0.1.0"
+description = "SES Operations Knowledge Assistant — a RAG-powered chatbot over SES public documentation."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # --- API ---
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "python-dotenv>=1.0",
+    # --- Ingestion ---
+    "requests>=2.32",
+    "beautifulsoup4>=4.12",
+    "pypdf>=5.1",
+    "langchain-text-splitters>=0.3",
+    # --- Vector store + embeddings (local, free, offline) ---
+    "chromadb>=0.5.20",
+    "sentence-transformers>=3.3",
+    # --- LLM providers ---
+    "google-genai>=0.8",   # Gemini (primary)
+    "ollama>=0.4",         # local Gemma 4 (fallback / offline dev)
+]
+
+[project.optional-dependencies]
+eval = [
+    "deepeval>=1.4",
+]
+dev = [
+    "ruff>=0.8",
+]
+
+[tool.uv]
+# eval + dev installed by default for the demo so `uv run` just works
+default-groups = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend"]

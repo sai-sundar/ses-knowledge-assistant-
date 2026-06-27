@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* SES brand-hinted dark theme: deep navy, white, subtle blue accents. */
+@theme {
+  --color-navy-950: #060b1a;
+  --color-navy-900: #0a1124;
+  --color-navy-850: #0e1730;
+  --color-navy-800: #131f3f;
+  --color-navy-700: #1c2c54;
+  --color-accent: #2f7bff;
+  --color-accent-soft: #4d92ff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(47, 123, 255, 0.12), transparent 60%),
+    var(--color-navy-950);
+  color: #e7ecf6;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Thin custom scrollbar for the chat scroll area. */
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.2; }
+  40% { opacity: 1; }
+}
+.dot {
+  animation: blink 1.4s infinite both;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
